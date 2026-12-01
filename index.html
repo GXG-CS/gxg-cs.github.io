@@ -70,6 +70,42 @@
     .guagua .caption-hover { display: none; }
     .guagua:hover .caption-default { display: none; }
     .guagua:hover .caption-hover { display: inline; }
+    .coauthor-list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 15px;
+    }
+    .coauthor-list li {
+      margin-bottom: 12px;
+    }
+    .coauthor-list .pub-title {
+      font-weight: 600;
+      color: #1a0dab;
+      text-decoration: none;
+    }
+    .coauthor-list .pub-title:hover {
+      text-decoration: underline;
+    }
+    .coauthor-list .pub-links a {
+      margin-left: 4px;
+      color: #1a73e8;
+      font-size: 14px;
+    }
+    .venue-tag {
+      display: inline-block;
+      min-width: 92px;
+      padding: 1px 6px;
+      margin-right: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      color: #fff;
+      background: #4a6fa5;
+      border-radius: 3px;
+    }
+    .venue-tag.preprint {
+      background: #8a8f98;
+    }
   </style>
 </head>
 <body>
@@ -108,6 +144,22 @@
     <p style="font-size: 16px;">Full list on <a href="https://scholar.google.com/citations?user=QiqZRqQAAAAJ&hl=en">Google Scholar</a>.</p>
 
     <div class="pub-entry">
+      <img src="images/blade.png" alt="BLADE framework overview">
+      <div class="pub-info">
+        <a class="pub-title" href="https://arxiv.org/abs/2610.18780" target="_blank">BLADE: Auditing Information Use for Failure Attribution in LLM Multi-Agent Systems</a><br>
+        <strong>Xiaoguang Guo</strong>, Yaohao Long, Chuxu Zhang<br>
+        <span class="pub-venue">arXiv preprint, 2026</span><br>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2610.18780" target="_blank">[paper]</a>
+          <a href="https://github.com/GXG-CS/BLADE" target="_blank">[code]</a>
+        </div>
+        <p style="margin-top: 5px; margin-bottom: 0;">
+          We propose BLADE, a training-free framework that audits how agents use information at source&ndash;decision handoffs, separating error introduction, propagation, and repair to locate the responsible agent and decisive step in failed multi-agent runs.
+        </p>
+      </div>
+    </div>
+
+    <div class="pub-entry">
       <img src="images/grl_safety.png" alt="GRL-Safety benchmark">
       <div class="pub-info">
         <a class="pub-title" href="https://arxiv.org/abs/2605.06576" target="_blank">On the Safety of Graph Representation Learning</a><br>
@@ -138,6 +190,34 @@
         </p>
       </div>
     </div>
+
+    <h3 style="font-size: 18px; margin-top: 1.5em;">Co-authored Publications</h3>
+    <ul class="coauthor-list">
+      <li>
+        <span class="venue-tag">NeurIPS 2026</span>
+        <a class="pub-title" href="https://arxiv.org/abs/2605.06908" target="_blank">Same Signal, Opposite Meaning: Direction-Informed Adaptive Learning for LLM Agents</a><br>
+        Ziming Li, Jiatan Huang, <strong>Xiaoguang Guo</strong>, Guiling Wang, Chuxu Zhang
+        <span class="pub-links"><a href="https://arxiv.org/pdf/2605.06908" target="_blank">[paper]</a><a href="https://github.com/zmli6/DIAL" target="_blank">[code]</a></span>
+      </li>
+      <li>
+        <span class="venue-tag">EMNLP 2026</span>
+        <a class="pub-title" href="https://arxiv.org/abs/2606.12916" target="_blank">MDForge: Agentic Molecular Dynamics Pipeline Design under Sparse Simulator Feedback</a><br>
+        Zehong Wang, Yijun Ma, Connor R. Schmidt, Tianyi Ma, Weixiang Sun, Ziming Li, <strong>Xiaoguang Guo</strong>, Chuxu Zhang, Matthew J. Webber, Yanfang Ye
+        <span class="pub-links"><a href="https://arxiv.org/pdf/2606.12916" target="_blank">[paper]</a><a href="https://github.com/Zehong-Wang/MDForge" target="_blank">[code]</a></span>
+      </li>
+      <li>
+        <span class="venue-tag preprint">arXiv 2026</span>
+        <a class="pub-title" href="https://arxiv.org/abs/2606.12780" target="_blank">ProPlay: Procedural World Models for Self-Evolving LLM Agents</a><br>
+        Yijun Ma, Zehong Wang, Yiyang Li, Ziming Li, <strong>Xiaoguang Guo</strong>, Weixiang Sun, Chuxu Zhang, Yanfang Ye
+        <span class="pub-links"><a href="https://arxiv.org/pdf/2606.12780" target="_blank">[paper]</a><a href="https://github.com/antman9914/proplay" target="_blank">[code]</a></span>
+      </li>
+      <li>
+        <span class="venue-tag preprint">arXiv 2026</span>
+        <a class="pub-title" href="https://arxiv.org/abs/2601.22327" target="_blank">Molecular Representations in Implicit Functional Space via Hyper-Networks</a><br>
+        Zehong Wang, Xiaolong Han, Qi Yang, Xiangru Tang, Fang Wu, <strong>Xiaoguang Guo</strong>, Weixiang Sun, Tianyi Ma, Pietro Lio, Le Cong, Sheng Wang, Chuxu Zhang, Yanfang Ye
+        <span class="pub-links"><a href="https://arxiv.org/pdf/2601.22327" target="_blank">[paper]</a></span>
+      </li>
+    </ul>
 
 
     <h2 style="border-bottom: none;">Services</h2>
