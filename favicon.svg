@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- ears -->
+  <path d="M9 30 L12 6 L27 18 Z" fill="#8a8d93" stroke="#3b2322" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M55 30 L52 6 L37 18 Z" fill="#8a8d93" stroke="#3b2322" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M13.5 12 L15 24 L22 18 Z" fill="#f2b8b0"/>
+  <path d="M50.5 12 L49 24 L42 18 Z" fill="#f2b8b0"/>
+  <!-- head -->
+  <ellipse cx="32" cy="36" rx="25" ry="21" fill="#8a8d93" stroke="#3b2322" stroke-width="2.5"/>
+  <!-- white blaze + muzzle (Guagua) -->
+  <path d="M32 17 C29 24 28 30 24 36 C18 40 18 50 26 53 C29 54.5 35 54.5 38 53 C46 50 46 40 40 36 C36 30 35 24 32 17 Z" fill="#ffffff"/>
+  <!-- sleepy eyes -->
+  <path d="M15 36 Q20 40 25 36" fill="none" stroke="#3b2322" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M39 36 Q44 40 49 36" fill="none" stroke="#3b2322" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- nose + mouth -->
+  <path d="M29.5 42 L34.5 42 L32 45 Z" fill="#e48a8a" stroke="#3b2322" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M32 45 Q29.5 48.5 27 47 M32 45 Q34.5 48.5 37 47" fill="none" stroke="#3b2322" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- blush -->
+  <ellipse cx="18" cy="44" rx="3.2" ry="2" fill="#f2b8b0" opacity=".8"/>
+  <ellipse cx="46" cy="44" rx="3.2" ry="2" fill="#f2b8b0" opacity=".8"/>
+</svg>
