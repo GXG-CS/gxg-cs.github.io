@@ -2,258 +2,192 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Xiaoguang Guo</title>
+  <meta name="description" content="Xiaoguang Guo, Ph.D. candidate at UConn working on AI safety and reliability: LLM agents and graph learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                   "Helvetica Neue", Arial, "Noto Sans", "PingFang SC",
-                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      max-width: 1050px;
-      margin: 2em auto;
-      padding: 0 1em;
-      line-height: 1.6;
-    }
-    h1 {
-      font-size: 28px;
-    }
-    h2 {
-      font-size: 22px;
-      border-bottom: 1px solid #ccc;
-      padding-bottom: 3px;
-    }
-    .pub-entry {
-      display: flex;
-      align-items: center;
-      margin-bottom: 20px;
-      font-size: 16px;
-    }
-    .pub-entry img {
-      float: none;
-      width: 200px;
-      min-width: 200px;
-      margin-right: 20px;
-      margin-left: 0;
-      border-radius: 4px;
-      border: 1px solid #eee;
-    }
-    .pub-entry .pub-info {
-      flex: 1;
-    }
-    .pub-entry .pub-title {
-      font-weight: 600;
-      color: #1a0dab;
-      text-decoration: none;
-    }
-    .pub-entry .pub-title:hover {
-      text-decoration: underline;
-    }
-    .pub-entry .pub-venue {
-      font-style: italic;
-      color: #555;
-    }
-    .pub-entry .pub-links a {
-      margin-right: 8px;
-      color: #1a73e8;
-      font-size: 14px;
-    }
-    .section {
-      margin-top: 2em;
-    }
-    ul {
-      padding-left: 20px;
-    }
-    .guagua:hover .guagua-img {
-      background-image: url('images/sleep_gua.jpg') !important;
-    }
-    .guagua .caption-hover { display: none; }
-    .guagua:hover .caption-default { display: none; }
-    .guagua:hover .caption-hover { display: inline; }
-    .coauthor-list {
-      list-style: none;
-      padding-left: 0;
-      font-size: 15px;
-    }
-    .coauthor-list li {
-      margin-bottom: 12px;
-    }
-    .coauthor-list .pub-title {
-      font-weight: 600;
-      color: #1a0dab;
-      text-decoration: none;
-    }
-    .coauthor-list .pub-title:hover {
-      text-decoration: underline;
-    }
-    .coauthor-list .pub-links a {
-      margin-left: 4px;
-      color: #1a73e8;
-      font-size: 14px;
-    }
-    .venue-tag {
-      display: inline-block;
-      min-width: 92px;
-      padding: 1px 6px;
-      margin-right: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      color: #fff;
-      background: #4a6fa5;
-      border-radius: 3px;
-    }
-    .venue-tag.preprint {
-      background: #8a8f98;
-    }
+/* Option B: single column, venue "gutter" log layout, indigo accent */
+:root {
+  --bg: #fbfbfd; --fg: #16181d; --muted: #646a76; --faint: #e7e8ee;
+  --accent: #3b4fd8; --hot: #c2410c;
+  --sans: "Inter", -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--sans); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.page { max-width: 920px; margin: 0 auto; padding: 64px 28px; }
+
+.profile { display: grid; grid-template-columns: 1fr 200px; grid-template-areas: "name photo" "role photo" "links photo" "status photo"; column-gap: 40px; align-items: end; padding-bottom: 28px; border-bottom: 2px solid var(--fg); margin-bottom: 32px; }
+.guagua { grid-area: photo; align-self: start; }
+.guagua .photo { width: 200px; height: 200px; border-radius: 50%; background: url(images/Me_Guagua.jpg) center/cover; }
+.guagua:hover .photo { background-image: url(images/sleep_gua.jpg); }
+.caption { margin: 6px 0 0; font-size: 12px; color: var(--muted); font-style: italic; text-align: center; }
+.caption .c2, .guagua:hover .c1 { display: none; }
+.guagua:hover .c2 { display: inline; }
+.profile h1 { grid-area: name; font-size: 44px; line-height: 1.1; letter-spacing: -.025em; margin: 0; font-weight: 800; }
+.profile .zh { font-size: 22px; font-weight: 500; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+.role { grid-area: role; color: var(--muted); margin: 10px 0; }
+.links { grid-area: links; display: flex; gap: 8px; flex-wrap: wrap; }
+.links a { padding: 3px 12px; border: 1px solid var(--faint); border-radius: 999px; font-size: 13.5px; color: var(--fg); background: #fff; }
+.links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.status { grid-area: status; margin: 14px 0 0; font-weight: 600; color: var(--hot); font-size: 14.5px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); margin-right: 8px; vertical-align: 1px; }
+
+main section { margin-bottom: 48px; }
+main h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 18px; }
+.threads { padding-left: 18px; }
+.threads li { margin-bottom: 8px; }
+.threads li::marker { color: var(--accent); }
+
+.news { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--faint); }
+.news li { display: grid; grid-template-columns: 90px 1fr; padding: 4px 0 4px 16px; position: relative; }
+.news li::before { content: ""; position: absolute; left: -5px; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.news time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; line-height: 1.9; }
+
+.note { color: var(--muted); font-size: 14px; margin-top: -8px; }
+.pub { display: grid; grid-template-columns: 240px 1fr; gap: 26px; padding: 24px 0; border-top: 1px solid var(--faint); }
+.pub img { width: 100%; border-radius: 8px; box-shadow: 0 1px 3px rgba(20,20,40,.12); background: #fff; }
+.v { font-weight: 700; font-size: 13px; color: var(--accent); }
+.v.pre { color: var(--muted); font-weight: 600; }
+.flag { margin-left: 10px; font-size: 12px; font-weight: 700; color: var(--hot); text-transform: uppercase; letter-spacing: .06em; }
+.pub h3 { font-size: 17px; line-height: 1.4; margin: 0; }
+.pub h3 a { color: var(--fg); }
+.authors { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.authors b { color: var(--fg); }
+.tldr { margin: 6px 0 0; font-size: 14.5px; }
+.plinks { margin: 6px 0 0; }
+.plinks a { font-size: 13px; font-weight: 600; margin-right: 14px; }
+.authors .plinks a { margin: 0 0 0 10px; }
+
+h3.sub { font-size: 16px; color: var(--muted); margin: 28px 0 6px; font-weight: 600; }
+.co { list-style: none; padding: 0; margin: 0; }
+.co li { display: grid; grid-template-columns: 110px 1fr; gap: 22px; padding: 10px 0; border-top: 1px dashed var(--faint); }
+.co .v { line-height: 1.7; }
+.co .v .flag { display: block; margin: 0; }
+.co .t { color: var(--fg); font-weight: 600; }
+
+.svc { display: grid; grid-template-columns: 170px 1fr; gap: 6px 16px; margin: 0; }
+.svc dt { color: var(--muted); }
+.svc dd { margin: 0; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--faint); padding-top: 16px; }
+
+@media (max-width: 760px) {
+  .profile { grid-template-columns: 1fr; grid-template-areas: "photo" "name" "role" "links" "status"; }
+  .guagua .photo { width: 140px; height: 140px; }
+  .caption { text-align: left; }
+  .profile h1 { font-size: 36px; margin-top: 12px; }
+  .pub, .co li { grid-template-columns: 1fr; }
+}
   </style>
 </head>
 <body>
-
-  <div style="max-width: 1000px;">
-    <div style="position: relative;">
-      <div style="margin-right: 330px;">
-        <h1 style="margin-top: 0;">Xiaoguang Guo / 郭晓光</h1>
-
-        <p style="font-size: 16px;">
-          I am a Ph.D. candidate in Computer Science and Engineering at
-          the <a href="https://uconn.edu/">University of Connecticut (UConn)</a>,
-          advised by <a href="https://chuxuzhang.github.io/">Prof. Chuxu Zhang</a>.
-          My research focuses on <strong>AI safety and reliability</strong>: understanding how learning systems fail in realistic deployment, and building evaluations and methods that make these failures measurable, diagnosable, and avoidable. My work spans two directions:
-        </p>
-        <ul style="font-size: 16px; margin-top: -4px;">
-          <li><strong>LLM agents.</strong> As LLM agents move from generating text to taking actions in real systems, their failures shift from wrong answers to consequential actions. I study the safety and reliability of agentic systems: evaluating the risks that emerge from what agents <em>do</em>, not just what they say (e.g., unintended harm caused by coding agents in live environments), and diagnosing why and where agentic systems fail (e.g., failure attribution in multi-agent systems).</li>
-          <li><strong>Graph learning.</strong> I study the generalization, robustness, and safety evaluation of graph models under distribution shifts and adversarial perturbations.</li>
-        </ul>
-
-        <p style="font-size: 16px; color: #b3261e;"><strong>I am looking for a research internship for Summer 2027.</strong></p>
-
-        <p style="font-size: 16px;">Email: mca25001 [AT] uconn.edu</p>
-      </div>
-
-      <div class="guagua" style="position: absolute; right: 0; top: 20px; text-align: center;">
-        <div class="guagua-img" style="width: 300px; height: 300px; border-radius: 8px; background-image: url('images/Me_Guagua.jpg'); background-size: cover; background-position: center;"
-             role="img" aria-label="Xiaoguang Guo Photo"></div>
-        <p class="guagua-caption" style="font-size: 13px; color: #666; margin-top: 6px; font-style: italic;"><span class="caption-default">"Steak? That's mine." — Guagua</span><span class="caption-hover">"遇到困难睡大觉。" — 瓜瓜</span></p>
-      </div>
+<div class="page">
+  <aside class="profile">
+    <div class="guagua">
+      <div class="photo" role="img" aria-label="Xiaoguang Guo with Guagua"></div>
+      <p class="caption"><span class="c1">"Steak? That's mine." — Guagua</span><span class="c2">"遇到困难睡大觉。" — 瓜瓜</span></p>
     </div>
+    <h1>Xiaoguang Guo <span class="zh">郭晓光</span></h1>
+    <p class="role">Ph.D. Candidate, Computer Science &amp; Engineering<br>University of Connecticut</p>
+    <nav class="links">
+      <a href="mailto:xiaoguang.guo@uconn.edu">Email</a>
+      <a href="https://scholar.google.com/citations?user=QiqZRqQAAAAJ&hl=en">Scholar</a>
+      <a href="https://github.com/GXG-CS">GitHub</a>
+      <a href="https://www.linkedin.com/in/xiaoguang-guo-b4b717293/">LinkedIn</a>
+    </nav>
+    <p class="status"><span class="dot"></span>Seeking a research internship for Summer 2027</p>
+  </aside>
 
-    <h2 style="border-bottom: none;">News</h2>
-    <div style="font-size: 16px;">
-      ➤ [2026-09] One paper accepted to NeurIPS 2026.<br>
-      ➤ [2026-08] One paper accepted to EMNLP 2026 (Oral).<br>
-      ➤ [2026-08] I was invited to serve as a PC member for WSDM 2027.<br>
-      ➤ [2026-05] One paper accepted to KDD 2026 as an oral presentation.<br>
-      ➤ [2026-04] Passed the Ph.D. qualifying exam.<br>
-      ➤ [2026-01] I was invited to serve as a PC member for PAKDD 2026.<br>
-      ➤ [2025-05] Joined <a href="https://chuxuzhang.github.io/Lab/lab_index.html">Machine Intelligence and Data Science (MINDS) Lab</a> at UConn!
-    </div>
+  <main>
+    <section id="about">
+      <p>I am a Ph.D. candidate at the <a href="https://uconn.edu/">University of Connecticut</a>, advised by <a href="https://chuxuzhang.github.io/">Prof. Chuxu Zhang</a>. My research focuses on <strong>AI safety and reliability</strong>: understanding how learning systems fail in realistic deployment, and building evaluations and methods that make these failures measurable, diagnosable, and avoidable.</p>
+      <ul class="threads">
+        <li><strong>LLM agents.</strong> As LLM agents move from generating text to taking actions in real systems, their failures shift from wrong answers to consequential actions. I study the safety and reliability of agentic systems: evaluating the risks that emerge from what agents <em>do</em>, not just what they say (e.g., unintended harm caused by coding agents in live environments), and diagnosing why and where agentic systems fail (e.g., failure attribution in multi-agent systems).</li>
+        <li><strong>Graph learning.</strong> I study the generalization, robustness, and safety evaluation of graph models under distribution shifts and adversarial perturbations.</li>
+      </ul>
+    </section>
 
-    <h2 style="border-bottom: none;">Publications</h2>
-    <p style="font-size: 16px;">Full list on <a href="https://scholar.google.com/citations?user=QiqZRqQAAAAJ&hl=en">Google Scholar</a>.</p>
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><time>2026-09</time><span>One paper accepted to <b>NeurIPS 2026</b>.</span></li>
+        <li><time>2026-08</time><span>One paper accepted to <b>EMNLP 2026</b> (Oral).</span></li>
+        <li><time>2026-08</time><span>Invited to serve as a PC member for WSDM 2027.</span></li>
+        <li><time>2026-05</time><span>One paper accepted to <b>KDD 2026</b> as an oral presentation.</span></li>
+        <li><time>2026-04</time><span>Passed the Ph.D. qualifying exam.</span></li>
+        <li><time>2026-01</time><span>Invited to serve as a PC member for PAKDD 2026.</span></li>
+        <li><time>2025-05</time><span>Joined the <a href="https://chuxuzhang.github.io/Lab/lab_index.html">MINDS Lab</a> at UConn.</span></li>
+      </ul>
+    </section>
 
-    <div class="pub-entry">
-      <img src="images/blade.png" alt="BLADE framework overview">
-      <div class="pub-info">
-        <a class="pub-title" href="https://arxiv.org/abs/2610.18780" target="_blank">BLADE: Auditing Information Use for Failure Attribution in LLM Multi-Agent Systems</a><br>
-        <strong>Xiaoguang Guo</strong>, Yaohao Long, Chuxu Zhang<br>
-        <span class="pub-venue">arXiv preprint, 2026</span><br>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2610.18780" target="_blank">[paper]</a>
-          <a href="https://github.com/GXG-CS/BLADE" target="_blank">[code]</a>
+    <section id="pubs">
+      <h2>Publications</h2>
+      <p class="note">Full list on <a href="https://scholar.google.com/citations?user=QiqZRqQAAAAJ&hl=en">Google Scholar</a>.</p>
+
+      <article class="pub">
+        <a class="thumb" href="https://arxiv.org/abs/2610.18780"><img src="images/blade.png" alt="BLADE overview"></a>
+        <div class="body">
+          <div class="venue"><span class="v pre">arXiv 2026</span></div>
+          <h3><a href="https://arxiv.org/abs/2610.18780">BLADE: Auditing Information Use for Failure Attribution in LLM Multi-Agent Systems</a></h3>
+          <p class="authors"><b>Xiaoguang Guo</b>, Yaohao Long, Chuxu Zhang</p>
+          <p class="tldr">A training-free framework that audits how agents use information at source&ndash;decision handoffs, separating error introduction, propagation, and repair to locate the responsible agent and decisive step.</p>
+          <p class="plinks"><a href="https://arxiv.org/pdf/2610.18780">paper</a><a href="https://github.com/GXG-CS/BLADE">code</a></p>
         </div>
-        <p style="margin-top: 5px; margin-bottom: 0;">
-          We propose BLADE, a training-free framework that audits how agents use information at source&ndash;decision handoffs, separating error introduction, propagation, and repair to locate the responsible agent and decisive step in failed multi-agent runs.
-        </p>
-      </div>
-    </div>
+      </article>
 
-    <div class="pub-entry">
-      <img src="images/grl_safety.png" alt="GRL-Safety benchmark">
-      <div class="pub-info">
-        <a class="pub-title" href="https://arxiv.org/abs/2605.06576" target="_blank">On the Safety of Graph Representation Learning</a><br>
-        <strong>Xiaoguang Guo</strong>, Zehong Wang, Ziming Li, Shawn Spitzel, Soonwoo Kwon, Tianyi Ma, Yanfang Ye, Chuxu Zhang<br>
-        <span class="pub-venue">arXiv preprint, 2026</span><br>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2605.06576" target="_blank">[paper]</a>
-          <a href="https://github.com/GXG-CS/GRL-Safety" target="_blank">[code]</a>
+      <article class="pub">
+        <a class="thumb" href="https://arxiv.org/abs/2605.06576"><img src="images/grl_safety.png" alt="GRL-Safety"></a>
+        <div class="body">
+          <div class="venue"><span class="v pre">arXiv 2026</span></div>
+          <h3><a href="https://arxiv.org/abs/2605.06576">On the Safety of Graph Representation Learning</a></h3>
+          <p class="authors"><b>Xiaoguang Guo</b>, Zehong Wang, Ziming Li, Shawn Spitzel, Soonwoo Kwon, Tianyi Ma, Yanfang Ye, Chuxu Zhang</p>
+          <p class="tldr">GRL-Safety stress-tests twelve graph representation learning methods across five safety dimensions, exposing reliability gaps under deployment shifts.</p>
+          <p class="plinks"><a href="https://arxiv.org/pdf/2605.06576">paper</a><a href="https://github.com/GXG-CS/GRL-Safety">code</a></p>
         </div>
-        <p style="margin-top: 5px; margin-bottom: 0;">
-          We introduce GRL-Safety, a comprehensive benchmark that stress-tests twelve representative graph representation learning methods across five safety dimensions, exposing reliability gaps under deployment shifts in graph signals, contexts, label support, structural groups, and predictive evidence.
-        </p>
-      </div>
-    </div>
+      </article>
 
-    <div class="pub-entry">
-      <img src="images/stem_gnn.png" alt="STEM-GNN framework">
-      <div class="pub-info">
-        <a class="pub-title" href="https://arxiv.org/abs/2602.09258" target="_blank">Generalizing GNNs with Tokenized Mixture of Experts</a><br>
-        <strong>Xiaoguang Guo</strong>, Zehong Wang, Jiazheng Li, Shawn Spitzel, Qi Yang, Kaize Ding, Jundong Li, Chuxu Zhang<br>
-        <span class="pub-venue">ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), 2026 (Oral)</span><br>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2602.09258" target="_blank">[paper]</a>
-          <a href="https://github.com/GXG-CS/STEM-GNN" target="_blank">[code]</a>
+      <article class="pub">
+        <a class="thumb" href="https://arxiv.org/abs/2602.09258"><img src="images/stem_gnn.png" alt="STEM-GNN"></a>
+        <div class="body">
+          <div class="venue"><span class="v">KDD 2026</span><span class="flag">Oral</span></div>
+          <h3><a href="https://arxiv.org/abs/2602.09258">Generalizing GNNs with Tokenized Mixture of Experts</a></h3>
+          <p class="authors"><b>Xiaoguang Guo</b>, Zehong Wang, Jiazheng Li, Shawn Spitzel, Qi Yang, Kaize Ding, Jundong Li, Chuxu Zhang</p>
+          <p class="tldr">STEM-GNN, a pretrain-then-finetune framework that balances fit, stability, and generalization for robust graph learning under frozen deployment.</p>
+          <p class="plinks"><a href="https://arxiv.org/pdf/2602.09258">paper</a><a href="https://github.com/GXG-CS/STEM-GNN">code</a></p>
         </div>
-        <p style="margin-top: 5px; margin-bottom: 0;">
-          We propose STEM-GNN, a pretrain-then-finetune framework that achieves a balanced fit–stability–generalization tradeoff for robust graph generalization under frozen deployment.
-        </p>
-      </div>
-    </div>
+      </article>
 
-    <h3 style="font-size: 18px; margin-top: 1.5em;">Co-authored Publications</h3>
-    <ul class="coauthor-list">
-      <li>
-        <span class="venue-tag">NeurIPS 2026</span>
-        <a class="pub-title" href="https://arxiv.org/abs/2605.06908" target="_blank">Same Signal, Opposite Meaning: Direction-Informed Adaptive Learning for LLM Agents</a><br>
-        Ziming Li, Jiatan Huang, <strong>Xiaoguang Guo</strong>, Guiling Wang, Chuxu Zhang
-        <span class="pub-links"><a href="https://arxiv.org/pdf/2605.06908" target="_blank">[paper]</a><a href="https://github.com/zmli6/DIAL" target="_blank">[code]</a></span>
-      </li>
-      <li>
-        <span class="venue-tag">EMNLP 2026 Oral</span>
-        <a class="pub-title" href="https://arxiv.org/abs/2606.12916" target="_blank">MDForge: Agentic Molecular Dynamics Pipeline Design under Sparse Simulator Feedback</a><br>
-        Zehong Wang, Yijun Ma, Connor R. Schmidt, Tianyi Ma, Weixiang Sun, Ziming Li, <strong>Xiaoguang Guo</strong>, Chuxu Zhang, Matthew J. Webber, Yanfang Ye
-        <span class="pub-links"><a href="https://arxiv.org/pdf/2606.12916" target="_blank">[paper]</a><a href="https://github.com/Zehong-Wang/MDForge" target="_blank">[code]</a></span>
-      </li>
-      <li>
-        <span class="venue-tag preprint">arXiv 2026</span>
-        <a class="pub-title" href="https://arxiv.org/abs/2606.12780" target="_blank">ProPlay: Procedural World Models for Self-Evolving LLM Agents</a><br>
-        Yijun Ma, Zehong Wang, Yiyang Li, Ziming Li, <strong>Xiaoguang Guo</strong>, Weixiang Sun, Chuxu Zhang, Yanfang Ye
-        <span class="pub-links"><a href="https://arxiv.org/pdf/2606.12780" target="_blank">[paper]</a><a href="https://github.com/antman9914/proplay" target="_blank">[code]</a></span>
-      </li>
-      <li>
-        <span class="venue-tag preprint">arXiv 2026</span>
-        <a class="pub-title" href="https://arxiv.org/abs/2601.22327" target="_blank">Molecular Representations in Implicit Functional Space via Hyper-Networks</a><br>
-        Zehong Wang, Xiaolong Han, Qi Yang, Xiangru Tang, Fang Wu, <strong>Xiaoguang Guo</strong>, et al.
-        <span class="pub-links"><a href="https://arxiv.org/pdf/2601.22327" target="_blank">[paper]</a></span>
-      </li>
-    </ul>
+      <h3 class="sub">Co-authored</h3>
+      <ul class="co">
+        <li><span class="v">NeurIPS 2026</span><div><a class="t" href="https://arxiv.org/abs/2605.06908">Same Signal, Opposite Meaning: Direction-Informed Adaptive Learning for LLM Agents</a><p class="authors">Ziming Li, Jiatan Huang, <b>Xiaoguang Guo</b>, Guiling Wang, Chuxu Zhang <span class="plinks"><a href="https://arxiv.org/pdf/2605.06908">paper</a><a href="https://github.com/zmli6/DIAL">code</a></span></p></div></li>
+        <li><span class="v">EMNLP 2026<span class="flag">Oral</span></span><div><a class="t" href="https://arxiv.org/abs/2606.12916">MDForge: Agentic Molecular Dynamics Pipeline Design under Sparse Simulator Feedback</a><p class="authors">Zehong Wang, Yijun Ma, Connor R. Schmidt, Tianyi Ma, Weixiang Sun, Ziming Li, <b>Xiaoguang Guo</b>, et al. <span class="plinks"><a href="https://arxiv.org/pdf/2606.12916">paper</a><a href="https://github.com/Zehong-Wang/MDForge">code</a></span></p></div></li>
+        <li><span class="v pre">arXiv 2026</span><div><a class="t" href="https://arxiv.org/abs/2606.12780">ProPlay: Procedural World Models for Self-Evolving LLM Agents</a><p class="authors">Yijun Ma, Zehong Wang, Yiyang Li, Ziming Li, <b>Xiaoguang Guo</b>, Weixiang Sun, Chuxu Zhang, Yanfang Ye <span class="plinks"><a href="https://arxiv.org/pdf/2606.12780">paper</a><a href="https://github.com/antman9914/proplay">code</a></span></p></div></li>
+        <li><span class="v pre">arXiv 2026</span><div><a class="t" href="https://arxiv.org/abs/2601.22327">Molecular Representations in Implicit Functional Space via Hyper-Networks</a><p class="authors">Zehong Wang, Xiaolong Han, Qi Yang, Xiangru Tang, Fang Wu, <b>Xiaoguang Guo</b>, et al. <span class="plinks"><a href="https://arxiv.org/pdf/2601.22327">paper</a></span></p></div></li>
+      </ul>
+    </section>
 
+    <section id="service">
+      <h2>Service</h2>
+      <dl class="svc">
+        <dt>Journal reviewer</dt><dd>ACM TIST · TMLR · DMKD · Machine Learning (Springer)</dd>
+        <dt>Conference reviewer</dt><dd>WSDM 2027 · PAKDD 2026 · ACML 2026 · ARR 2026</dd>
+      </dl>
+    </section>
 
-    <h2 style="border-bottom: none;">Services</h2>
+    <section id="awards">
+      <h2>Awards</h2>
+      <ul class="news">
+        <li><time>2026</time><span>UConn SoC Predoctoral Fellowship</span></li>
+        <li><time>2026</time><span>NSF ACCESS Allocation Grant</span></li>
+      </ul>
+    </section>
 
-    <p style="font-size:16px;">
-      <strong>Journal Reviewer:</strong><br>
-      ACM Transactions on Intelligent Systems and Technology (ACM TIST)<br>
-      Transactions on Machine Learning Research (TMLR)<br>
-      Data Mining and Knowledge Discovery (DMKD)<br>
-      Machine Learning (Springer)
-    </p>
-
-    <p style="font-size:16px;">
-      <strong>Conference Reviewer:</strong><br>
-      ACM International Conference on Web Search and Data Mining (WSDM 2027)<br>
-      Pacific-Asia Conference on Knowledge Discovery and Data Mining (PAKDD 2026)<br>
-      Asian Conference on Machine Learning (ACML 2026)<br>
-      ACL Rolling Review (ARR 2026)
-    </p>
-
-    <h2 style="border-bottom: none;">Selected Awards</h2>
-    <div style="font-size: 16px;">
-      ➤ UConn SoC Predoctoral Fellowship, 2026.<br>
-      ➤ NSF ACCESS Allocation Grant, 2026.
-    </div>
-
-  </div>
-
+    <footer>Last updated: November 2026</footer>
+  </main>
+</div>
 </body>
 </html>
