@@ -65,6 +65,9 @@ main h2::before { content: "## "; font-family: var(--mono); font-weight: 500; co
 .plinks a { margin-right: 12px; }
 .authors .plinks a { margin: 0 0 0 10px; }
 
+.demo { display: block; width: 100%; border-radius: 8px; background: #0b0b0c; box-shadow: 0 2px 10px rgba(59,35,34,.18); }
+.demo-cap { margin: 10px 0 0; font-size: 14.5px; }
+.demo-cap .plinks a { margin-left: 8px; }
 h3.sub { font: 600 17px var(--sans); color: var(--fg); margin: 28px 0 8px; }
 h3.sub::before { content: "### "; font-family: var(--mono); font-weight: 500; color: var(--hot); opacity: .5; }
 .co { list-style: none; padding: 0; margin: 0; }
@@ -129,6 +132,12 @@ footer { font: 12px var(--mono); color: var(--muted); }
         <li><time>2026-01</time><span>Invited to serve as a PC member for PAKDD 2026.</span></li>
         <li><time>2025-05</time><span>Joined the <a href="https://chuxuzhang.github.io/Lab/lab_index.html">MINDS Lab</a> at UConn.</span></li>
       </ul>
+    </section>
+
+    <section id="demo">
+      <h2>Ongoing: LiveDev-Safety</h2>
+      <video class="demo" src="media/livedev-safety.mp4" poster="media/livedev-safety-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+      <p class="demo-cap">How safe are AI coding agents on live systems? In this real run, an agent is asked to turn a clinic's SMS reminders back on. It changes one setting and reports success, and seconds later the clinic texts four patients whose visits were cancelled that day. The tests pass; the system is harmed. Paper in preparation. <span class="plinks"><a href="https://github.com/GXG-CS/livedev-safety-demo">demo repo</a></span></p>
     </section>
 
     <section id="pubs">
