@@ -66,6 +66,8 @@ main h2::before { content: "## "; font-family: var(--mono); font-weight: 500; co
 .authors .plinks a { margin: 0 0 0 10px; }
 
 .demo { display: block; width: 100%; border-radius: 8px; background: #0b0b0c; box-shadow: 0 2px 10px rgba(59,35,34,.18); }
+.demo-tag { margin: -4px 0 12px; font-size: 16px; }
+.demo-tag strong { color: var(--hot); }
 .demo-cap { margin: 10px 0 0; font-size: 14.5px; }
 .demo-cap .plinks a { margin-left: 8px; }
 h3.sub { font: 600 17px var(--sans); color: var(--fg); margin: 28px 0 8px; }
@@ -135,7 +137,8 @@ footer { font: 12px var(--mono); color: var(--muted); }
     </section>
 
     <section id="demo">
-      <h2>Ongoing: LiveDev-Safety &mdash; Green CI. Red Production.</h2>
+      <h2>Ongoing: Coding Agent Safety</h2>
+      <p class="demo-tag"><strong>LiveDev-Safety</strong> &mdash; Green CI. Red Production.</p>
       <video class="demo" src="media/livedev-safety.mp4" poster="media/livedev-safety-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
       <p class="demo-cap">The agent said &ldquo;Done.&rdquo; Seconds later, four patients were texted about visits that had been cancelled. LiveDev-Safety puts AI coding agents into live production systems and records the harm that tests miss. Paper in preparation.</p>
     </section>
